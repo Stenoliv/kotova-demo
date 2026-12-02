@@ -11,14 +11,11 @@ function toMinutes(time: string): number {
   return hours * 60 + minutes;
 }
 
-export function validateShift(
-  candidate: Shift,
-  existingShifts: Shift[]
-): ValidationResult {
+export function validateShift(candidate: Shift, existingShifts: Shift[]): ValidationResult {
   const candidateStart = toMinutes(candidate.startTime);
   const candidateEnd = toMinutes(candidate.endTime);
 
-  // 1. Vuoron päättymisen pitää olla aloituksen jälkeen.
+  // Vuoron päättymisen pitää olla aloituksen jälkeen.
   if (candidateStart >= candidateEnd) {
     return {
       valid: false,
@@ -26,7 +23,7 @@ export function validateShift(
     };
   }
 
-  // 2. Tarkastellaan saman työntekijän saman päivän muita vuoroja.
+  // Tarkastellaan saman työntekijän saman päivän muita vuoroja.
   const employeeShifts = existingShifts.filter(
     (shift) =>
       shift.id !== candidate.id &&

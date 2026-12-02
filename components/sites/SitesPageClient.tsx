@@ -18,14 +18,12 @@ type Props = {
 };
 
 export default function SitesPageClient({
-  sites,
-  employees,
+  sites, 
+  employees, 
   initialShifts,
 }: Props) {
   const [shifts, setShifts] = useState<Shift[]>(initialShifts);
-  const [selectedDate, setSelectedDate] = useState(
-    initialShifts[0]?.date ?? "2026-12-01"
-  );
+  const [selectedDate, setSelectedDate] = useState(initialShifts[0]?.date ?? "2026-12-01");
   const [search, setSearch] = useState("");
   const [isLoaded, setIsLoaded] = useState(false);
 

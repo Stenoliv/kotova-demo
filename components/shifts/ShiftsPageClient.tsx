@@ -14,14 +14,12 @@ type Props = {
 };
 
 export default function ShiftsPageClient({
-  employees,
-  sites,
+  employees, 
+  sites, 
   initialShifts,
 }: Props) {
   const [shifts, setShifts] = useState<Shift[]>(initialShifts);
-  const [selectedDate, setSelectedDate] = useState(
-    initialShifts[0]?.date ?? "2026-12-01"
-  );
+  const [selectedDate, setSelectedDate] = useState(initialShifts[0]?.date ?? "2026-12-01");
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingShift, setEditingShift] = useState<Shift | null>(null);
   const [isLoaded, setIsLoaded] = useState(false);

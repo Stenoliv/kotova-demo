@@ -8,6 +8,12 @@ export const employees: Employee[] = [
   { id: "emp-4", name: "Janne Korhonen", role: "Siivooja" },
   { id: "emp-5", name: "Laura Mäkelä", role: "Siivooja" },
   { id: "emp-6", name: "Oskari Heikkinen", role: "Siivooja" },
+  { id: "emp-7", name: "Eeva Koskinen", role: "Siivooja" },
+  { id: "emp-8", name: "Tommi Niinimäki", role: "Siivooja" },
+  { id: "emp-9", name: "Liisa Lehtonen", role: "Tiimivastaava" },
+  { id: "emp-10", name: "Juhani Marttinen", role: "Siivooja" },
+  { id: "emp-11", name: "Sanna Virtanen", role: "Siivooja" },
+  { id: "emp-12", name: "Antti Kallio", role: "Siivooja" },
 ];
 
 export const sites: CleaningSite[] = [
@@ -31,55 +37,60 @@ export const sites: CleaningSite[] = [
     name: "Liikuntakeskus Tempo",
     address: "Urheilukatu 8",
   },
+  {
+    id: "site-5",
+    name: "Töölön kirjasto",
+    address: "Kirjastokatu 3",
+  },
+  {
+    id: "site-6",
+    name: "Palosaaren Lukio",
+    address: "Lukionkatu 12",
+  },
+  {
+    id: "site-7",
+    name: "Helsingin Yliopisto",
+    address: "Yliopistokatu 112",
+  },
+  {
+    id: "site-8",
+    name: "Hoitokeskus Kallio",
+    address: "Kalliokatu 7",
+  },
+  {
+    id: "site-9",
+    name: "Ravintola Sampo",
+    address: "Ravintolakatu 18",
+  },
 ];
 
-export const shifts: Shift[] = [
-  {
-    id: "shift-1",
-    employeeId: "emp-1",
-    siteId: "site-1",
-    date: "2026-12-01",
-    startTime: "07:00",
-    endTime: "10:00",
-  },
-  {
-    id: "shift-2",
-    employeeId: "emp-1",
-    siteId: "site-2",
-    date: "2026-12-01",
-    startTime: "11:00",
-    endTime: "13:00",
-  },
-  {
-    id: "shift-3",
-    employeeId: "emp-2",
-    siteId: "site-2",
-    date: "2026-12-01",
-    startTime: "08:00",
-    endTime: "12:00",
-  },
-  {
-    id: "shift-4",
-    employeeId: "emp-3",
-    siteId: "site-3",
-    date: "2026-12-01",
-    startTime: "08:00",
-    endTime: "14:00",
-  },
-  {
-    id: "shift-5",
-    employeeId: "emp-4",
-    siteId: "site-4",
-    date: "2026-12-01",
-    startTime: "09:00",
-    endTime: "13:00",
-  },
-  {
-    id: "shift-6",
-    employeeId: "emp-5",
-    siteId: "site-1",
-    date: "2026-12-01",
-    startTime: "14:00",
-    endTime: "17:00",
-  },
-];
+
+const shiftTemplates = [
+  { employeeOffset: 0, siteOffset: 0, startTime: "06:00", endTime: "09:00" },
+  { employeeOffset: 1, siteOffset: 1, startTime: "07:00", endTime: "11:00" },
+  { employeeOffset: 2, siteOffset: 2, startTime: "08:00", endTime: "12:00" },
+  { employeeOffset: 3, siteOffset: 3, startTime: "09:00", endTime: "13:00" },
+  { employeeOffset: 4, siteOffset: 4, startTime: "10:00", endTime: "14:00" },
+  { employeeOffset: 5, siteOffset: 5, startTime: "12:00", endTime: "16:00" },
+  { employeeOffset: 6, siteOffset: 6, startTime: "13:00", endTime: "17:00" },
+  { employeeOffset: 7, siteOffset: 7, startTime: "14:00", endTime: "18:00" },
+  { employeeOffset: 8, siteOffset: 8, startTime: "11:00", endTime: "15:00" },
+] as const;
+
+// Luodaan demotyövuorot jokaiselle päivälle 1.–23.12.2026.
+export const shifts: Shift[] = Array.from({ length: 23 }, (_, dayIndex) => {
+  const day = dayIndex + 1;
+  const date = `2026-12-${String(day).padStart(2, "0")}`;
+
+  return shiftTemplates.map((template, slotIndex) => ({
+    id: `shift-${date}-${slotIndex + 1}`,
+    employeeId:
+      employees[(template.employeeOffset + dayIndex) % employees.length].id,
+    siteId:
+      sites[(template.siteOffset + dayIndex) % sites.length].id,
+    date,
+    startTime: template.startTime,
+    endTime: template.endTime,
+  }));
+}).flat();
+
