@@ -4,7 +4,7 @@
 
 Demo on yksinkertainen esimerkki järjestelmä työnjohtoa varten työvuorojen järjestelyyn. Demo ei ole täysikokoinen järejestelmä ja ei sisällä kaikki tarvittavia ominaisuuksia. Demon ideana on esittää minun idea käyttöliitymästä jolla voidaan tehdä yksinkertaisia toimintoja kuten työvuorojen lisääminen, poistaminen ja muokkaus. Demo sisältää paljon "placeholder" komponenttejä ilman toimintoja, syynä on työmärän rajoittaminen mutta silti saada moderni ja puhdas kokonaisuus esille. 
 
-**Demo:** [Lisää tähän Vercelin julkaisema osoite]
+**Demo:** [Demo](https://kotova-demo-beta.vercel.app/)
 
 ## 2. Ratkaistava ongelma
 
@@ -100,7 +100,7 @@ Työvuorot tallennetaan selaimen LocalStorageen, joten erillistä tietokantaa ta
 Kloonaa projekti GitHubista:
 
 ```bash
-git clone https://github.com/OMA-KAYTTAJANIMI/kotova-demo.git
+git clone https://github.com/Stenoliv/kotova-demo.git
 ```
 
 Siirry projektikansioon:
