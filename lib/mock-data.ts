@@ -19,62 +19,62 @@ export const employees: Employee[] = [
 export const sites: CleaningSite[] = [
   {
     id: "site-1",
-    name: "Toimistotalo Aurora",
-    address: "Esimerkkikatu 1",
+    name: "Virtasen perhe",
+    address: "Mannerheimintie 42, Helsinki",
   },
   {
     id: "site-2",
-    name: "Kauppakeskus Forum",
-    address: "Mallikatu 5",
+    name: "Laineen koti",
+    address: "Hämeentie 18, Helsinki",
   },
   {
     id: "site-3",
-    name: "Hotelli Meridian",
-    address: "Hotellitie 10",
+    name: "Niemen perhe",
+    address: "Tehtaankatu 12, Helsinki",
   },
   {
     id: "site-4",
-    name: "Liikuntakeskus Tempo",
-    address: "Urheilukatu 8",
+    name: "Korhosen koti",
+    address: "Runeberginkatu 25, Helsinki",
   },
   {
     id: "site-5",
-    name: "Töölön kirjasto",
-    address: "Kirjastokatu 3",
+    name: "Mäkelän perhe",
+    address: "Kalliontie 8, Helsinki",
   },
   {
     id: "site-6",
-    name: "Palosaaren Lukio",
-    address: "Lukionkatu 12",
+    name: "Koskisen koti",
+    address: "Lauttasaarentie 16, Helsinki",
   },
   {
     id: "site-7",
-    name: "Helsingin Yliopisto",
-    address: "Yliopistokatu 112",
+    name: "Lehtosen perhe",
+    address: "Töölönkatu 31, Helsinki",
   },
   {
     id: "site-8",
-    name: "Hoitokeskus Kallio",
-    address: "Kalliokatu 7",
+    name: "Heikkisen koti",
+    address: "Porthaninkatu 6, Helsinki",
   },
   {
     id: "site-9",
-    name: "Ravintola Sampo",
-    address: "Ravintolakatu 18",
+    name: "Virtanen & Co.",
+    address: "Eerikinkatu 9, Helsinki",
   },
 ];
 
 
 const shiftTemplates = [
-  { employeeOffset: 0, siteOffset: 0, startTime: "06:00", endTime: "09:00" },
-  { employeeOffset: 1, siteOffset: 1, startTime: "07:00", endTime: "11:00" },
-  { employeeOffset: 2, siteOffset: 2, startTime: "08:00", endTime: "12:00" },
+  { employeeOffset: 0, siteOffset: 0, startTime: "08:00", endTime: "11:00" },
+  { employeeOffset: 1, siteOffset: 1, startTime: "08:00", endTime: "12:00" },
+  { employeeOffset: 2, siteOffset: 2, startTime: "09:00", endTime: "12:00" },
   { employeeOffset: 3, siteOffset: 3, startTime: "09:00", endTime: "13:00" },
-  { employeeOffset: 4, siteOffset: 4, startTime: "10:00", endTime: "14:00" },
+  { employeeOffset: 4, siteOffset: 4, startTime: "10:00", endTime: "13:00" },
   { employeeOffset: 5, siteOffset: 5, startTime: "12:00", endTime: "16:00" },
-  { employeeOffset: 6, siteOffset: 6, startTime: "13:00", endTime: "17:00" },
-  { employeeOffset: 7, siteOffset: 7, startTime: "14:00", endTime: "18:00" },
-  { employeeOffset: 8, siteOffset: 8, startTime: "11:00", endTime: "15:00" },
+  { employeeOffset: 6, siteOffset: 6, startTime: "12:00", endTime: "15:00" },
+  { employeeOffset: 7, siteOffset: 7, startTime: "13:00", endTime: "17:00" },
+  { employeeOffset: 8, siteOffset: 8, startTime: "14:00", endTime: "18:00" },
 ] as const;
 
 // Luodaan demotyövuorot jokaiselle päivälle 1.–23.12.2026.
