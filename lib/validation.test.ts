@@ -10,6 +10,7 @@ const candidate: Shift = {
   date: "2026-12-02",
   startTime: "10:00",
   endTime: "12:00",
+  service: "Ylläpitosiivous",
 };
 
 function makeExistingShift(
@@ -22,6 +23,7 @@ function makeExistingShift(
     date: "2026-12-02",
     startTime: "08:00",
     endTime: "09:30",
+    service: "Ylläpitosiivous",
     ...overrides,
   };
 }

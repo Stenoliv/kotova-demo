@@ -3,7 +3,7 @@
 
 import { useState } from "react";
 import { X } from "lucide-react";
-import type { Employee, CleaningSite, Shift } from "@/types";
+import type { Employee, CleaningSite, Shift, CleaningService } from "@/types";
 
 type AddShiftModalProps = {
   employees: Employee[];
@@ -27,6 +27,9 @@ export default function AddShiftModal({
     );
     const [siteId, setSiteId] = useState(
         initialShift?.siteId ?? ""
+    );
+    const [service, setService] = useState<CleaningService>(
+      initialShift?.service ?? "Ylläpitosiivous"
     );
     const [date, setDate] = useState(
     initialShift?.date ?? initialDate ?? "2026-12-01"
@@ -52,6 +55,7 @@ export default function AddShiftModal({
       date,
       startTime,
       endTime,
+      service,
     };
 
     try {
@@ -130,6 +134,28 @@ export default function AddShiftModal({
                   {site.name}
                 </option>
               ))}
+            </select>
+          </div>
+
+          <div>
+            <label className="mb-2 block text-sm font-medium text-gray-700">
+              Työtyyppi
+            </label>
+
+            <select
+              required
+              value={service}
+              onChange={(e) => setService(e.target.value as CleaningService)}
+              className="w-full rounded-lg border border-gray-300 p-3 text-sm text-gray-900"
+            >
+              <option value="Ylläpitosiivous">Ylläpitosiivous</option>
+              <option value="Perusteellinen kotisiivous">
+                Perusteellinen kotisiivous
+              </option>
+              <option value="Ikkunanpesu">Ikkunanpesu</option>
+              <option value="Muutto- ja suursiivous">
+                Muutto- ja suursiivous
+              </option>
             </select>
           </div>
 

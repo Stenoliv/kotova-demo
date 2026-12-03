@@ -65,17 +65,73 @@ export const sites: CleaningSite[] = [
 ];
 
 
+
 const shiftTemplates = [
-  { employeeOffset: 0, siteOffset: 0, startTime: "08:00", endTime: "11:00" },
-  { employeeOffset: 1, siteOffset: 1, startTime: "08:00", endTime: "12:00" },
-  { employeeOffset: 2, siteOffset: 2, startTime: "09:00", endTime: "12:00" },
-  { employeeOffset: 3, siteOffset: 3, startTime: "09:00", endTime: "13:00" },
-  { employeeOffset: 4, siteOffset: 4, startTime: "10:00", endTime: "13:00" },
-  { employeeOffset: 5, siteOffset: 5, startTime: "12:00", endTime: "16:00" },
-  { employeeOffset: 6, siteOffset: 6, startTime: "12:00", endTime: "15:00" },
-  { employeeOffset: 7, siteOffset: 7, startTime: "13:00", endTime: "17:00" },
-  { employeeOffset: 8, siteOffset: 8, startTime: "14:00", endTime: "18:00" },
+  {
+    employeeOffset: 0,
+    siteOffset: 0,
+    startTime: "08:00",
+    endTime: "11:00",
+    service: "Ylläpitosiivous",
+  },
+  {
+    employeeOffset: 1,
+    siteOffset: 1,
+    startTime: "08:00",
+    endTime: "12:00",
+    service: "Perusteellinen kotisiivous",
+  },
+  {
+    employeeOffset: 2,
+    siteOffset: 2,
+    startTime: "09:00",
+    endTime: "12:00",
+    service: "Ylläpitosiivous",
+  },
+  {
+    employeeOffset: 3,
+    siteOffset: 3,
+    startTime: "09:00",
+    endTime: "13:00",
+    service: "Ikkunanpesu",
+  },
+  {
+    employeeOffset: 4,
+    siteOffset: 4,
+    startTime: "10:00",
+    endTime: "13:00",
+    service: "Ylläpitosiivous",
+  },
+  {
+    employeeOffset: 5,
+    siteOffset: 5,
+    startTime: "12:00",
+    endTime: "16:00",
+    service: "Muutto- ja suursiivous",
+  },
+  {
+    employeeOffset: 6,
+    siteOffset: 6,
+    startTime: "12:00",
+    endTime: "15:00",
+    service: "Perusteellinen kotisiivous",
+  },
+  {
+    employeeOffset: 7,
+    siteOffset: 7,
+    startTime: "13:00",
+    endTime: "17:00",
+    service: "Ikkunanpesu",
+  },
+  {
+    employeeOffset: 8,
+    siteOffset: 8,
+    startTime: "14:00",
+    endTime: "18:00",
+    service: "Ylläpitosiivous",
+  },
 ] as const;
+
 
 // Luodaan demotyövuorot jokaiselle päivälle 1.–23.12.2026.
 export const shifts: Shift[] = Array.from({ length: 23 }, (_, dayIndex) => {
@@ -91,6 +147,7 @@ export const shifts: Shift[] = Array.from({ length: 23 }, (_, dayIndex) => {
     date,
     startTime: template.startTime,
     endTime: template.endTime,
+    service: template.service,
   }));
 }).flat();
 

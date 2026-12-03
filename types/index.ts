@@ -17,4 +17,11 @@ export type Shift = {
     date: string;
     startTime: string;
     endTime: string;
+    service: CleaningService;
 };
+
+export type CleaningService =
+  | "Ylläpitosiivous"
+  | "Perusteellinen kotisiivous"
+  | "Ikkunanpesu"
+  | "Muutto- ja suursiivous";

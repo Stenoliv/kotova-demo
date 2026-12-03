@@ -38,6 +38,7 @@ export default function ShiftTable({
             <tr>
               <th className="px-6 py-3 font-medium">Työntekijä</th>
               <th className="px-6 py-3 font-medium">Kohde</th>
+              <th className="px-6 py-3 font-medium">Työtyyppi</th>
               <th className="px-6 py-3 font-medium">Työaika</th>
               <th className="px-6 py-3 font-medium">Kesto</th>
               <th className="px-6 py-3 text-right font-medium">Toiminnot</th>
@@ -85,6 +86,12 @@ export default function ShiftTable({
 
                   <td className="whitespace-nowrap px-6 py-4 text-gray-600">
                     {site?.name ?? "Tuntematon kohde"}
+                  </td>
+
+                  <td className="whitespace-nowrap px-6 py-4">
+                    <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-medium text-blue-700">
+                      {shift.service}
+                    </span>
                   </td>
 
                   <td className="whitespace-nowrap px-6 py-4 text-gray-600">
